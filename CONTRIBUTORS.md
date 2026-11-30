@@ -8,3 +8,4 @@
 - [Richard Kiss](https://github.com/richardkiss)
 - [Joel Hogg](https://github.com/jwhogg)
 - [Rachel Barrett](https://github.com/rachel-barrett)
+- [LikC1606](https://github.com/LikC1606) (with Codex)

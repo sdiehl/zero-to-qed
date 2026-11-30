@@ -48,6 +48,21 @@ Progress in neural theorem proving is measured against standardized benchmarks. 
 
 You can assemble a complete prover-verifier loop today: a current reasoning model (Claude Opus, Gemini Pro, GPT, or an open-weights model like DeepSeek-Prover) as the prover, LeanDojo as the environment, and Lean as the verifier. Prompt the model with the goal state, take its tactic, check it with Lean, feed any error back as context, and repeat. In practice the exact model matters less than the loop around it: a mid-tier model with good error feedback often outperforms a stronger model running without access to the proof state.
 
+### Try a rejection and repair
+
+Both goals below express an identity for natural-number addition. Lean's definition of addition recurses on the second argument, so `n + 0` reduces to `n`. In `0 + n`, the second argument is an unknown `n` and reduction cannot close the goal. A library lemma supplies the proof.
+
+```lean
+example (n : Nat) : n + 0 = n := by
+  rfl
+
+example (n : Nat) : 0 + n = n := by
+  fail_if_success rfl
+  exact Nat.zero_add n
+```
+
+To see the diagnostic, replace the second proof with `by rfl`. Then restore `exact Nat.zero_add n` to check the same statement again. The [TheoremOS practice replay](https://app.theoremos.top/practice.html?lang=en) walks through the same failure and repair using saved Lean checks, with no account or model key required.
+
 ### Setting Up Claude Code
 
 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) is Anthropic's command-line tool for AI-assisted development. To use it with Lean, you need to connect it to Lean's language server via MCP. First, ensure you have the [uv](https://github.com/astral-sh/uv) package manager installed. Then, from your Lean project root (after running `lake exe cache get` and `lake build`), register the MCP server:
