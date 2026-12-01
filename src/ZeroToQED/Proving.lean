@@ -98,7 +98,7 @@ theorem zero_add_simp (n : Nat) : 0 + n = n := by
 theorem silly_arithmetic : (1 + 0) * (2 + 0) + 0 = 2 := by
   simp
 
-theorem list_append_nil {α : Type u} (xs : List α) : xs ++ [] = xs := by
+theorem list_append_nil {α : Type} (xs : List α) : xs ++ [] = xs := by
   simp
 
 theorem use_hypothesis (a b : Nat) (h : a = b) : a + 1 = b + 1 := by
