@@ -54,8 +54,7 @@ def copyFile (src dst : String) : IO Unit := do
 
 -- ANCHOR: file_lines
 def processLines (path : String) : IO (List String) := do
-  let content ← IO.FS.readFile path
-  return content.splitOn "\n"
+  return (← IO.FS.lines path).toList
 
 def countLines (path : String) : IO Nat := do
   let lines ← processLines path
