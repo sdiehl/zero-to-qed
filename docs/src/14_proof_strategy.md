@@ -25,13 +25,6 @@ Here is an induction proof showing how the goal state evolves at each step:
 {{#include ../../src/ZeroToQED/ProofStrategy.lean:goal_state_example}}
 ```
 
-The diagram below visualizes how `intro` transforms the goal state step by step. Each box shows the context (hypotheses above the line) and the goal (below the line). Watch how `intro h` moves `P` from the goal into the context:
-
-<figure style="text-align: center; margin: 2em 0;">
-  <img src="./images/proof_evolution_intro_chain.svg" alt="Proof state evolution for intro" style="max-width: 80%;">
-  <figcaption><em>State evolution for intro h, intro _, exact h: each tactic transforms the goal until none remain.</em></figcaption>
-</figure>
-
 ## Categories of Tactics
 
 Tactics fall into natural categories based on what they do to the goal state. Understanding these categories helps you choose the right tool.
@@ -41,6 +34,13 @@ Tactics fall into natural categories based on what they do to the goal state. Un
 ```lean
 {{#include ../../src/ZeroToQED/ProofStrategy.lean:introduction_tactics}}
 ```
+
+The diagram below visualizes how `intro` transforms the goal state step by step. Each box shows the context (hypotheses above the line) and the goal (below the line). Watch how `intro h` moves `P` from the goal into the context:
+
+<figure style="text-align: center; margin: 2em 0;">
+  <img src="./images/proof_evolution_intro_chain.svg" alt="Proof state evolution for intro" style="max-width: 80%;">
+  <figcaption><em>State evolution for intro h, intro _, exact h: each tactic transforms the goal until none remain.</em></figcaption>
+</figure>
 
 **Elimination tactics** use structure from the context to transform the goal. When you have `h : P ∧ Q` and need $P$, the tactic `exact h.1` extracts the left component. When you have `h : P ∨ Q`, the tactic `cases h` splits into two goals, one assuming $P$ and one assuming $Q$. Elimination tactics make progress by using what you have.
 
