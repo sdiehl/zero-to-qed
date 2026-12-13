@@ -86,11 +86,13 @@ do                              e1 >>= fun
   es
 ```
 
-The `return` keyword is just `pure`:
+The `return` keyword is just `pure` when it is the final statement of the enclosing `do` block:
 
 ```
 return e            ⟹           pure e
 ```
+
+Earlier in the block, `return` also skips the remaining statements.
 
 The `←` operator can appear as a prefix within expressions. Each occurrence is hoisted to a fresh binding, processed left-to-right, inside-to-outside:
 
