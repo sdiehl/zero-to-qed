@@ -8,6 +8,7 @@ import ZeroToQED.DependentTypes
 import ZeroToQED.Effects
 import ZeroToQED.GameOfLife
 import ZeroToQED.IO
+import ZeroToQED.Imperative
 import ZeroToQED.Mathlib
 import ZeroToQED.Polymorphism
 import ZeroToQED.ProofStrategy

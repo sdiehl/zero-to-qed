@@ -193,7 +193,7 @@ theorem contradiction_example (P : Prop) (h : P) (hn : ¬P) : False := by
 
 theorem by_contra_example (n : Nat) (h : ¬(n = 0)) : n > 0 := by
   by_contra h'
-  push_neg at h'
+  push Not at h'
   omega
 -- ANCHOR_END: contradiction
 

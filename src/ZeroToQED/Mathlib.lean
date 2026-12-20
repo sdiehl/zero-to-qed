@@ -7,7 +7,7 @@ Simple examples demonstrating Mathlib imports and usage.
 -- ANCHOR: mathlib_imports
 -- Import specific modules for faster compilation
 import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Tactic
 -- ANCHOR_END: mathlib_imports

@@ -152,7 +152,7 @@ Suppose for contradiction that $f$ is injective, meaning $f(a_1) = f(a_2)$ impli
 
 **Lean Formalization**
 
-The Lean proof mirrors this argument precisely. It assumes by contradiction (`by_contra hinj`) that no two distinct elements collide. The `push_neg` tactic transforms this into: for all $a_1, a_2$, if $a_1 \neq a_2$ then $f(a_1) \neq f(a_2)$. This is exactly injectivity. We then apply `Fintype.card_le_of_injective`, which states that an injective function implies $|A| \leq |B|$, contradicting our hypothesis $|B| < |A|$.
+The Lean proof mirrors this argument precisely. It assumes by contradiction (`by_contra hinj`) that no two distinct elements collide. The `push Not` tactic transforms this into: for all $a_1, a_2$, if $a_1 \neq a_2$ then $f(a_1) \neq f(a_2)$. This is exactly injectivity. We then apply `Fintype.card_le_of_injective`, which states that an injective function implies $|A| \leq |B|$, contradicting our hypothesis $|B| < |A|$.
 
 ```lean
 {{#include ../../src/ZeroToQED/Proofs/Pigeonhole.lean:pigeonhole}}

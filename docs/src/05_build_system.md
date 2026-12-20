@@ -10,7 +10,7 @@ That said, Lake gets the job done. Paired with Elan for version management, you 
 
 **Elan** is the Lean version manager. It downloads, installs, and switches between different versions of Lean. Most users install Elan first and then let it manage their Lean installation. On Unix systems, installation is a single command that downloads and runs the installer script. On Windows, a dedicated installer is available.
 
-Once installed, Elan reads a **`lean-toolchain`** file in your project directory to determine which Lean version to use. This file typically contains a single line specifying the version, such as `leanprover/lean4:v4.34.1` or simply `leanprover/lean4:stable` for the latest stable release. When you enter a directory containing this file, Elan automatically activates the correct **toolchain**. If that version is not installed, Elan downloads it transparently.
+Once installed, Elan reads a **`lean-toolchain`** file in your project directory to determine which Lean version to use. This file typically contains a single line specifying the version, such as `leanprover/lean4:v4.37.1` or simply `leanprover/lean4:stable` for the latest stable release. When you enter a directory containing this file, Elan automatically activates the correct **toolchain**. If that version is not installed, Elan downloads it transparently.
 
 This per-project versioning solves a common problem in software development. Different projects may require different Lean versions, and Elan lets them coexist without conflict. You can work on a project pinned to one Lean release in one terminal and a project pinned to another in the next. The toolchain file checked into version control ensures all collaborators use the same Lean version.
 
@@ -41,7 +41,7 @@ Dependencies on external packages are declared in the lakefile using the `requir
 
 ```lean
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4" @ "v4.34.1"
+  "https://github.com/leanprover-community/mathlib4" @ "v4.37.1"
 
 require aesop from git
   "https://github.com/leanprover-community/aesop" @ "master"
@@ -269,7 +269,7 @@ Because Mathlib updates frequently, projects must balance using new features aga
 | `elan show`           | Show installed toolchains               | `elan show`                                  |
 | `elan update`         | Update all toolchains                   | `elan update`                                |
 | `elan default`        | Set default toolchain                   | `elan default leanprover/lean4:stable`       |
-| `elan override`       | Set directory-specific toolchain        | `elan override set leanprover/lean4:v4.34.1` |
+| `elan override`       | Set directory-specific toolchain        | `elan override set leanprover/lean4:v4.37.1` |
 
 ## Compiler Backend and Runtime
 

@@ -10,10 +10,10 @@ package ZeroToQED where
 
 -- Dependencies
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4.git" @ "v4.34.1"
+  "https://github.com/leanprover-community/mathlib4.git" @ "v4.37.1"
 
 require batteries from git
-  "https://github.com/leanprover-community/batteries" @ "v4.34.0"
+  "https://github.com/leanprover-community/batteries" @ "v4.37.0"
 
 -- The `smt` tactic examples in examples/smt are not built here because
 -- lean-smt tracks its own Lean release and needs a solver binary.

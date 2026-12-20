@@ -172,10 +172,37 @@ The stack machine demonstrates verification of universal properties. We proved t
 
 These theorems quantify over the entire space of programs, unlike tests of specific inputs. The composition theorem alone covers infinitely many cases that no test suite could enumerate. A passing test establishes an existential claim ("there exists an input where the program works"), while a theorem establishes a universal claim ("for all inputs, the program works"). Tests sample behavior, proofs characterize it completely.
 
+## Verifying Imperative Code
+
+Every program so far is written in a functional style, where the proof follows the recursion. Much real Lean code is instead written as imperative `do` blocks with mutable variables and loops, and the standard library has a separate tool for verifying that style directly. The `Std.WP` framework states the specification of a monadic program as a **Hoare triple** `⦃P⦄ prog ⦃Q⦄`: if the precondition `P` holds before `prog` runs, the postcondition `Q` holds of its result. The `vcgen` tactic walks the `do` block, computes the weakest precondition of each step, and reduces the triple to ordinary proof obligations that `grind` can usually discharge.
+
+Straight-line code needs nothing more than the names of the definitions to unfold:
+
+```lean
+{{#include ../../src/ZeroToQED/Imperative.lean:straight_line}}
+```
+
+Loops are where the work lies, exactly as in a pen-and-paper Hoare logic proof. The tactic cannot guess what a loop maintains, so we supply an **invariant**. For a `for` loop over a list, the invariant receives the elements already processed, the elements remaining, and the current value of the mutable state. Here the accumulator always equals the sum of the prefix seen so far. The `with finish` clause hands every resulting verification condition to `grind`, which closes them all:
+
+```lean
+{{#include ../../src/ZeroToQED/Imperative.lean:loop}}
+```
+
+The same machinery handles programs in other monads. In `StateM` the assertions also take the current state, so the precondition `fun s => s = n` pins the starting counter and the postcondition `fun _ s => s = n + xs.length` describes the final one. The invariant says the counter has advanced once per element processed:
+
+```lean
+{{#include ../../src/ZeroToQED/Imperative.lean:state}}
+```
+
+Compare `sumList_spec` with the inductive proofs earlier in the chapter. The theorem is the same kind of universal claim, but the program reads like ordinary imperative code and the proof is a single invariant. A specification proved this way can also be tagged `@[spec]`, after which `vcgen` applies it automatically wherever the program is called, so proofs about larger programs are assembled from the specifications of their parts.
+
+> [!WARNING]
+> `vcgen` is experimental and its syntax may still change between Lean releases. The `set_option experimental.vcgen true` line acknowledges this and silences the warning each call would otherwise emit. Its predecessor, the `Std.Do` framework and its `mvcgen` tactic, was deprecated in Lean 4.37.
+
 ## The Verification Gap
 
 Everything so far lives entirely within Lean. The interpreter is correct by construction. The compiler preserves semantics. The parser carries its proof. The stack machine obeys universal laws. These are real theorems about real programs. And yet they share a fundamental limitation: the verified code and the production code are the same code. There is no gap to bridge because there is no bridge to cross.
 
-Every program in this chapter is also written in a functional style, where the proof follows the recursion. Lean is steadily acquiring tools for verifying the other style, imperative `do` code with mutable variables and loops, directly. The `Std.Do` framework states specifications as Hoare triples over monadic programs, and a verification condition generator walks a `do` block and reduces it to plain proof obligations that `grind` can usually discharge. Experimental intrinsic contracts let a definition carry `requires` and `ensures` clauses and a `for` loop an `invariant`. This machinery is still marked experimental and its syntax is changing from release to release, so we do not build on it here, but it is the direction to watch if you want to verify imperative code without leaving Lean.
+Even the imperative programs of the previous section are Lean programs, verified against Lean specifications.
 
 Real systems are not written in Lean. They are written in Rust, C, Go, or whatever language the team knows and the platform demands. The [next article](./22_model_checking.md) explores how far a verified model can be made to speak for a production implementation, and where that argument stops.
