@@ -160,7 +160,7 @@ The Lean proof mirrors this argument precisely. It assumes by contradiction (`by
 
 ## Generalized Riemann Hypothesis
 
-The proofs above are solved problems. But what about the unsolved ones? The [Generalized Riemann Hypothesis](https://en.wikipedia.org/wiki/Generalized_Riemann_hypothesis) asserts that all non-trivial zeros of Dirichlet L-functions have real part $\frac{1}{2}$. It generalizes the Riemann Hypothesis of 1859 and has resisted proof for well over a century. The statement is precise enough to formalize:
+The proofs above are textbook results. But what about the famous open problems? The [Generalized Riemann Hypothesis](https://en.wikipedia.org/wiki/Generalized_Riemann_hypothesis) asserts that all non-trivial zeros of Dirichlet L-functions have real part $\frac{1}{2}$. It generalizes the Riemann Hypothesis of 1859 and resisted proof for well over a century. The statement is precise enough to formalize:
 
 ```lean
 /-- The **Generalized Riemann Hypothesis** asserts that all the non-trivial zeros of the
@@ -172,6 +172,8 @@ theorem generalized_riemann_hypothesis (q : ℕ) [NeZero q] (χ : DirichletChara
   sorry
 ```
 
-That `sorry` is worth a million dollars from the Clay Mathematics Institute, a Fields Medal, arguably a Nobel Prize in Physics (for its implications in quantum chaos), a Turing Award if you use a computer to help, and mass adoration from strangers on the internet. The reward structure for closing that sorry is, by any reasonable measure, excessive.
+For over a century that `sorry` was worth a million dollars and mass adoration from strangers on the internet. The reward structure for closing that sorry was, by any reasonable measure, excessive.
 
-Google DeepMind maintains a [repository of open mathematical conjectures](https://github.com/google-deepmind/formal-conjectures/) formalized in Lean, including the [Generalized Riemann Hypothesis](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/GeneralizedRiemannHypothesis.lean). The existence of this repository says something profound: the frontier of human mathematical knowledge can now be expressed as a list of `sorry` statements waiting to be filled. When someone eventually proves or disproves these conjectures, the proof will compile.
+In November 2026 someone closed it. Levent Alpöge, working with an AI model, announced an enormous Lean-only proof of the Generalized Riemann Hypothesis. Terence Tao [discussed the result on his blog](https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/), noting that the proof appears to draw on the full power of modern developments in the Langlands program and arithmetic geometry, and that the process of digesting it into human-readable mathematics will take some time. This is a remarkable inversion of the usual order of events: the kernel was convinced before the mathematicians were. A [Polymath project](https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/) is now working to extract a human-understandable proof from the Lean certificate.
+
+Google DeepMind maintains a [repository of open mathematical conjectures](https://github.com/google-deepmind/formal-conjectures/) formalized in Lean, including the [Generalized Riemann Hypothesis](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/GeneralizedRiemannHypothesis.lean). The existence of this repository says something profound: the frontier of human mathematical knowledge can now be expressed as a list of `sorry` statements waiting to be filled. When someone proves or disproves one of these conjectures, the proof will compile. With the Generalized Riemann Hypothesis, that is no longer a hypothetical.
